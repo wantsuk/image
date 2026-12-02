@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>냥냥수주 공식 홈페이지 ♡</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Jua&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-gradient: linear-gradient(135deg, #fff0f5 0%, #ffe4ee 50%, #fff8fa 100%);
+      --card-bg: rgba(255, 255, 255, 0.92);
+      --pink-main: #ff7eb3;
+      --pink-deep: #f05697;
+      --pink-soft: #ffd1e3;
+      --gold-accent: #d4af37;
+      --gold-light: #f6e29f;
+      --text-main: #4a3b42;
+      --text-sub: #8c737e;
+      --shadow-soft: 0 10px 28px rgba(240, 86, 151, 0.14);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Gowun Dodum', sans-serif;
+      background: var(--bg-gradient);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 20px 16px 50px;
+    }
+
+    /* 전체 컨테이너 (PC/모바일 반응형) */
+    .container {
+      width: 100%;
+      max-width: 760px;
+      background: var(--card-bg);
+      border: 2px solid #ffffff;
+      box-shadow: var(--shadow-soft), 0 0 0 1px rgba(212, 175, 55, 0.28);
+      border-radius: 28px;
+      overflow: hidden;
+      backdrop-filter: blur(10px);
+    }
+
+    /* 상단 헤더 배너 */
+    header {
+      background: linear-gradient(120deg, #ff9a9e 0%, #fecfef 99%, #fecfef 100%);
+      padding: 36px 20px 28px;
+      text-align: center;
+      position: relative;
+      border-bottom: 2px solid var(--gold-light);
+    }
+
+    .badge-top {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.85);
+      color: var(--gold-accent);
+      border: 1px solid var(--gold-accent);
+      font-size: 12px;
+      font-weight: bold;
+      padding: 4px 14px;
+      border-radius: 999px;
+      letter-spacing: 1px;
+      margin-bottom: 12px;
+    }
+
+    .avatar-circle {
+      width: 96px;
+      height: 96px;
+      margin: 0 auto 12px;
+      border-radius: 50%;
+      background: #fff;
+      border: 3px solid var(--gold-accent);
+      box-shadow: 0 6px 16px rgba(240, 86, 151, 0.22);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 46px;
+      position: relative;
+    }
+
+    .avatar-circle::after {
+      content: "👑";
+      position: absolute;
+      top: -16px;
+      font-size: 22px;
+    }
+
+    h1 {
+      font-family: 'Jua', sans-serif;
+      font-size: 30px;
+      color: #ffffff;
+      text-shadow: 0 2px 8px rgba(214, 65, 128, 0.45);
+      letter-spacing: 1px;
+    }
+
+    .subtitle {
+      font-size: 14px;
+      color: #6d3b52;
+      margin-top: 6px;
+      font-weight: 600;
+    }
+
+    /* 네비게이션 탭 */
+    nav {
+      display: flex;
+      background: #fff8fb;
+      border-bottom: 1px solid #ffe0ec;
+      padding: 8px;
+      gap: 8px;
+    }
+
+    .nav-btn {
+      flex: 1;
+      border: none;
+      background: transparent;
+      padding: 12px 8px;
+      border-radius: 16px;
+      font-family: 'Jua', sans-serif;
+      font-size: 15px;
+      color: var(--text-sub);
+      cursor: pointer;
+      transition: all 0.22s ease;
+    }
+
+    .nav-btn.active {
+      background: linear-gradient(135deg, var(--pink-main), var(--pink-deep));
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(240, 86, 151, 0.3);
+    }
+
+    /* 콘텐츠 영역 */
+    .tab-content {
+      display: none;
+      padding: 26px 22px;
+      animation: fadeIn 0.3s ease;
+    }
+
+    .tab-content.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .section-title {
+      font-family: 'Jua', sans-serif;
+      font-size: 20px;
+      color: var(--pink-deep);
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* 홈 탭 카드 */
+    .welcome-box {
+      background: #fff5f9;
+      border: 1px dashed var(--pink-main);
+      border-radius: 18px;
+      padding: 18px;
+      line-height: 1.7;
+      font-size: 15px;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+
+    .link-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    @media (max-width: 480px) {
+      .link-grid {
+        grid-template-columns: 1fr;
+      }
+      h1 { font-size: 26px; }
+    }
+
+    .link-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #ffffff;
+      border: 1.5px solid #ffd6e7;
+      padding: 15px 18px;
+      border-radius: 16px;
+      text-decoration: none;
+      color: var(--text-main);
+      font-weight: bold;
+      transition: transform 0.18s, border-color 0.18s, box-shadow 0.18s;
+    }
+
+    .link-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--gold-accent);
+      box-shadow: 0 6px 14px rgba(255, 126, 179, 0.18);
+    }
+
+    .link-card span.tag {
+      font-size: 12px;
+      background: #fff0f6;
+      color: var(--pink-deep);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    /* 미니게임 선택 서브탭 */
+    .game-selector {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .game-select-btn {
+      flex: 1;
+      padding: 10px;
+      border-radius: 12px;
+      border: 1.5px solid var(--pink-soft);
+      background: #fff;
+      font-family: 'Jua', sans-serif;
+      font-size: 15px;
+      color: var(--pink-deep);
+      cursor: pointer;
+    }
+
+    .game-select-btn.active {
+      background: #fff0f6;
+      border-color: var(--gold-accent);
+      box-shadow: 0 3px 10px rgba(212, 175, 55, 0.2);
+    }
+
+    .game-panel {
+      display: none;
+      background: #fff9fc;
+      border: 1px solid #ffe0ec;
+      border-radius: 20px;
+      padding: 20px 16px;
+      text-align: center;
+    }
+
+    .game-panel.active {
+      display: block;
+    }
+
+    /* 게임 1: 럭키 룰렛 */
+    .roulette-wrap {
+      position: relative;
+      width: 260px;
+      height: 260px;
+      margin: 10px auto 20px;
+    }
+
+    .roulette-pointer {
+      position: absolute;
+      top: -12px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 26px;
+      color: var(--gold-accent);
+      z-index: 10;
+      filter: drop-shadow(0 2px 3px rgba(0,0,0,0.2));
+    }
+
+    canvas#wheel {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      border: 5px solid var(--gold-accent);
+      box-shadow: 0 8px 20px rgba(240, 86, 151, 0.25);
+      transition: transform 4s cubic-bezier(0.17, 0.67, 0.12, 0.99);
+    }
+
+    .action-btn {
+      background: linear-gradient(135deg, #ff85b3, #f05697);
+      color: #fff;
+      border: 2px solid #fff;
+      box-shadow: 0 5px 15px rgba(240, 86, 151, 0.35);
+      padding: 12px 32px;
+      border-radius: 999px;
+      font-family: 'Jua', sans-serif;
+      font-size: 17px;
+      cursor: pointer;
+      transition: transform 0.15s;
+    }
+
+    .action-btn:active {
+      transform: scale(0.96);
+    }
+
+    .action-btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .result-banner {
+      margin-top: 16px;
+      font-family: 'Jua', sans-serif;
+      font-size: 18px;
+      color: var(--pink-deep);
+      min-height: 28px;
+    }
+
+    /* 게임 2: 하트 카드 짝맞추기 */
+    .memory-stats {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      margin-bottom: 14px;
+      font-size: 14px;
+      font-weight: bold;
+      color: var(--text-sub);
+    }
+
+    .memory-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      max-width: 340px;
+      margin: 0 auto 18px;
+    }
+
+    .mem-card {
+      aspect-ratio: 1 / 1;
+      background: linear-gradient(135deg, #ffb6d2, #ff85b3);
+      border: 2px solid var(--gold-light);
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      cursor: pointer;
+      color: #fff;
+      box-shadow: 0 4px 10px rgba(240, 86, 151, 0.18);
+      user-select: none;
+      transition: transform 0.2s, background 0.2s;
+    }
+
+    .mem-card.flipped, .mem-card.matched {
+      background: #ffffff;
+      border-color: var(--pink-main);
+      transform: rotateY(180deg);
+    }
+
+    /* 방명록 탭 */
+    .guestbook-form {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .guestbook-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    input[type="text"] {
+      padding: 12px 14px;
+      border: 1.5px solid #ffd1e3;
+      border-radius: 12px;
+      font-family: 'Gowun Dodum', sans-serif;
+      font-size: 14px;
+      outline: none;
+    }
+
+    input[type="text"]:focus {
+      border-color: var(--pink-main);
+    }
+
+    .gb-name { width: 32%; }
+    .gb-msg { flex: 1; }
+
+    .gb-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-height: 280px;
+      overflow-y: auto;
+    }
+
+    .gb-item {
+      background: #fff;
+      border: 1px solid #ffe4ef;
+      border-radius: 14px;
+      padding: 12px 15px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 14px;
+    }
+
+    .gb-item strong {
+      color: var(--pink-deep);
+      margin-right: 8px;
+    }
+
+    .gb-date {
+      font-size: 11px;
+      color: #b59aa6;
+    }
+
+    footer {
+      margin-top: 20px;
+      font-size: 12px;
+      color: var(--text-sub);
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <header>
+      <div class="badge-top">✦ NYANGNYANG SUZU ✦</div>
+      <div class="avatar-circle">🐱</div>
+      <h1>냥냥수주</h1>
+      <p class="subtitle">사랑스럽고 포근한 수주의 작은 공간 ♡</p>
+    </header>
+
+    <nav>
+      <button class="nav-btn active" onclick="openTab('home', this)">🎀 홈 & 링크</button>
+      <button class="nav-btn" onclick="openTab('game', this)">🎮 미니게임</button>
+      <button class="nav-btn" onclick="openTab('guest', this)">💌 한마디</button>
+    </nav>
+
+    <!-- 1. 홈 & 링크 탭 -->
+    <section id="tab-home" class="tab-content active">
+      <div class="welcome-box">
+        어서오세요! <strong>냥냥수주</strong> 홈페이지에 방문해 주셔서 감사합니다 🌸<br>
+        PC와 스마트폰 어디서든 편하게 놀러 오시고 미니게임도 즐겨보세요!
+      </div>
+
+      <div class="section-title">✨ 바로가기 메뉴</div>
+      <div class="link-grid">
+        <a href="https://www.sooplive.co.kr/" target="_blank" class="link-card">
+          <span>📺 SOOP 방송국 바로가기</span>
+          <span class="tag">LIVE</span>
+        </a>
+        <a href="https://wantsuk.github.io/image/suzulistsoop.html" target="_blank" class="link-card">
+          <span>🎵 시그니처 리스트</span>
+          <span class="tag">LIST</span>
+        </a>
+        <a href="javascript:void(0)" onclick="document.querySelectorAll('.nav-btn')[1].click()" class="link-card">
+          <span>🎰 오늘의 운세 룰렛 돌리기</span>
+          <span class="tag">PLAY</span>
+        </a>
+        <a href="javascript:void(0)" onclick="document.querySelectorAll('.nav-btn')[2].click()" class="link-card">
+          <span>💖 수주에게 응원 남기기</span>
+          <span class="tag">TALK</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- 2. 미니게임 탭 -->
+    <section id="tab-game" class="tab-content">
+      <div class="game-selector">
+        <button class="game-select-btn active" onclick="switchGame('roulette', this)">🎡 냥냥 럭키 룰렛</button>
+        <button class="game-select-btn" onclick="switchGame('memory', this)">🃏 하트 카드 짝맞추기</button>
+      </div>
+
+      <!-- 미니게임 1: 럭키 룰렛 -->
+      <div id="game-roulette" class="game-panel active">
+        <div class="section-title" style="justify-content:center;">✨ 오늘의 수주 럭키 룰렛 ✨</div>
+        <div class="roulette-wrap">
+          <div class="roulette-pointer">▼</div>
+          <canvas id="wheel" width="300" height="300"></canvas>
+        </div>
+        <button id="spinBtn" class="action-btn" onclick="spinWheel()">룰렛 돌리기 ♡</button>
+        <div id="wheelResult" class="result-banner">버튼을 눌러 오늘의 행운을 확인하세요!</div>
+      </div>
+
+      <!-- 미니게임 2: 카드 짝맞추기 -->
+      <div id="game-memory" class="game-panel">
+        <div class="section-title" style="justify-content:center;">🌸 같은 그림 찾기 🌸</div>
+        <div class="memory-stats">
+          <span>시도 횟수: <strong id="moves">0</strong>회</span>
+          <span>최고 기록: <strong id="bestMoves">-</strong></span>
+        </div>
+        <div id="memoryGrid" class="memory-grid"></div>
+        <button class="action-btn" onclick="initMemoryGame()">새 게임 시작</button>
+        <div id="memoryResult" class="result-banner"></div>
+      </div>
+    </section>
+
+    <!-- 3. 방명록 탭 -->
+    <section id="tab-guest" class="tab-content">
+      <div class="section-title">💌 수주에게 남기는 한마디</div>
+      <form class="guestbook-form" onsubmit="addGuestbook(event)">
+        <div class="guestbook-row">
+          <input type="text" id="gbName" class="gb-name" placeholder="닉네임" maxlength="12" required />
+          <input type="text" id="gbMsg" class="gb-msg" placeholder="예쁜 응원 메시지를 남겨주세요 ♡" maxlength="60" required />
+        </div>
+        <button type="submit" class="action-btn" style="width:100%;">메시지 등록하기</button>
+      </form>
+      <div id="gbList" class="gb-list"></div>
+    </section>
+  </div>
+
+  <footer>
+    © 2026 NYANGNYANG SUZU. All Rights Reserved.
+  </footer>
+
+  <script>
+    /* ================= 탭 전환 ================= */
+    function openTab(tabName, btn) {
+      document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+      document.querySelectorAll('.nav-btn').forEach(el => el.classList.remove('active'));
+      document.getElementById('tab-' + tabName).classList.add('active');
+      btn.classList.add('active');
+    }
+
+    function switchGame(gameName, btn) {
+      document.querySelectorAll('.game-panel').forEach(el => el.classList.remove('active'));
+      document.querySelectorAll('.game-select-btn').forEach(el => el.classList.remove('active'));
+      document.getElementById('game-' + gameName).classList.add('active');
+      btn.classList.add('active');
+    }
+
+    /* ================= 게임 1: 럭키 룰렛 ================= */
+    const wheelItems = [
+      { label: "대박 행운 👑", color: "#ff85b3" },
+      { label: "수주 하트 ♡", color: "#ffd1e3" },
+      { label: "행복 가득 🌸", color: "#ffa8c9" },
+      { label: "한번 더! 🎀", color: "#ffe6f0" },
+      { label: "황금 티켓 ✨", color: "#f6e29f" },
+      { label: "애교 1스푼 🐱", color: "#ffc2da" }
+    ];
+
+    const canvas = document.getElementById("wheel");
+    const ctx = canvas.getContext("2d");
+    let currentRotation = 0;
+    let isSpinning = false;
+
+    function drawWheel() {
+      const arc = (2 * Math.PI) / wheelItems.length;
+      const cx = 150, cy = 150, radius = 145;
+      ctx.clearRect(0, 0, 300, 300);
+
+      wheelItems.forEach((item, i) => {
+        const angle = i * arc - Math.PI / 2;
+        ctx.beginPath();
+        ctx.moveTo(cx, cy);
+        ctx.arc(cx, cy, radius, angle, angle + arc);
+        ctx.fillStyle = item.color;
+        ctx.fill();
+        ctx.strokeStyle = "#ffffff";
+        ctx.lineWidth = 2;
+        ctx.stroke();
+
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.rotate(angle + arc / 2);
+        ctx.textAlign = "right";
+        ctx.fillStyle = "#4a3b42";
+        ctx.font = "bold 15px 'Jua', sans-serif";
+        ctx.fillText(item.label, radius - 18, 5);
+        ctx.restore();
+      });
+    }
+    drawWheel();
+
+    function spinWheel() {
+      if (isSpinning) return;
+      isSpinning = true;
+      document.getElementById("spinBtn").disabled = true;
+      document.getElementById("wheelResult").textContent = "두근두근 돌아가는 중... ✨";
+
+      const extraDeg = Math.floor(Math.random() * 360) + 1800; // 최소 5바퀴
+      currentRotation += extraDeg;
+      canvas.style.transform = `rotate(${currentRotation}deg)`;
+
+      setTimeout(() => {
+        const normalized = (360 - (currentRotation % 360)) % 360;
+        const sliceDeg = 360 / wheelItems.length;
+        const winIdx = Math.floor(normalized / sliceDeg);
+        document.getElementById("wheelResult").textContent = `🎉 결과: [ ${wheelItems[winIdx].label} ] 당첨!`;
+        isSpinning = false;
+        document.getElementById("spinBtn").disabled = false;
+      }, 4050);
+    }
+
+    /* ================= 게임 2: 카드 짝맞추기 ================= */
+    const emojis = ["🐱", "🎀", "🌸", "👑", "🍓", "💖"];
+    let cards = [];
+    let flippedCards = [];
+    let matchedCount = 0;
+    let moves = 0;
+    let lockBoard = false;
+
+    function updateBestScore() {
+      const best = localStorage.getItem("suzu_mem_best");
+      document.getElementById("bestMoves").textContent = best ? `${best}회` : "-";
+    }
+
+    function initMemoryGame() {
+      const grid = document.getElementById("memoryGrid");
+      grid.innerHTML = "";
+      document.getElementById("memoryResult").textContent = "";
+      moves = 0;
+      matchedCount = 0;
+      flippedCards = [];
+      lockBoard = false;
+      document.getElementById("moves").textContent = moves;
+      updateBestScore();
+
+      cards = [...emojis, ...emojis].sort(() => Math.random() - 0.5);
+
+      cards.forEach((emoji, idx) => {
+        const card = document.createElement("div");
+        card.className = "mem-card";
+        card.dataset.emoji = emoji;
+        card.textContent = "♡";
+        card.onclick = () => flipCard(card);
+        grid.appendChild(card);
+      });
+    }
+
+    function flipCard(card) {
+      if (lockBoard || card.classList.contains("flipped") || card.classList.contains("matched")) return;
+
+      card.classList.add("flipped");
+      card.textContent = card.dataset.emoji;
+      flippedCards.push(card);
+
+      if (flippedCards.length === 2) {
+        moves++;
+        document.getElementById("moves").textContent = moves;
+        checkMatch();
+      }
+    }
+
+    function checkMatch() {
+      const [c1, c2] = flippedCards;
+      if (c1.dataset.emoji === c2.dataset.emoji) {
+        c1.classList.add("matched");
+        c2.classList.add("matched");
+        flippedCards = [];
+        matchedCount += 2;
+
+        if (matchedCount === cards.length) {
+          document.getElementById("memoryResult").textContent = `🎉 ${moves}번 만에 성공했어요!`;
+          const best = localStorage.getItem("suzu_mem_best");
+          if (!best || moves < Number(best)) {
+            localStorage.setItem("suzu_mem_best", moves);
+            updateBestScore();
+          }
+        }
+      } else {
+        lockBoard = true;
+        setTimeout(() => {
+          c1.classList.remove("flipped");
+          c2.classList.remove("flipped");
+          c1.textContent = "♡";
+          c2.textContent = "♡";
+          flippedCards = [];
+          lockBoard = false;
+        }, 700);
+      }
+    }
+    initMemoryGame();
+
+    /* ================= 방명록 (브라우저 저장) ================= */
+    const defaultMessages = [
+      { name: "수주팬", msg: "냥냥수주 홈페이지 오픈 축하해요! 너무 예쁘다 ♡", date: "오늘" },
+      { name: "달콤냥", msg: "오늘 방송도 화이팅입니다 🌸", date: "오늘" }
+    ];
+
+    function renderGuestbook() {
+      const saved = JSON.parse(localStorage.getItem("suzu_guestbook")) || defaultMessages;
+      const list = document.getElementById("gbList");
+      list.innerHTML = saved.map(item => `
+        <div class="gb-item">
+          <div><strong>${escapeHtml(item.name)}</strong><span>${escapeHtml(item.msg)}</span></div>
+          <span class="gb-date">${item.date}</span>
+        </div>
+      `).join("");
+    }
+
+    function addGuestbook(e) {
+      e.preventDefault();
+      const nameInput = document.getElementById("gbName");
+      const msgInput = document.getElementById("gbMsg");
+      const saved = JSON.parse(localStorage.getItem("suzu_guestbook")) || defaultMessages;
+
+      const now = new Date();
+      const dateStr = `${now.getMonth() + 1}/${now.getDate()}`;
+
+      saved.unshift({ name: nameInput.value.trim(), msg: msgInput.value.trim(), date: dateStr });
+      localStorage.setItem("suzu_guestbook", JSON.stringify(saved));
+
+      nameInput.value = "";
+      msgInput.value = "";
+      renderGuestbook();
+    }
+
+    function escapeHtml(str) {
+      return str.replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+    }
+
+    renderGuestbook();
+  </script>
+</body>
+</html>
